@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Bubu ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  background: linear-gradient(to bottom right, #ff758c, #ff7eb3);
+  font-family: 'Courier New', monospace;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+}
+
+#envelope {
+  cursor: pointer;
+  background: white;
+  padding: 20px 40px;
+  border-radius: 15px;
+  font-size: 22px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  transition: 0.3s;
+}
+
+#envelope:hover {
+  transform: scale(1.05);
+}
+
+#letter {
+  display: none;
+  max-width: 650px;
+  padding: 25px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.heart {
+  position: fixed;
+  color: red;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  0% {transform: translateY(100vh);}
+  100% {transform: translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div id="envelope" onclick="openLetter()">💌 Click to Open Bubu</div>
+
+<div id="letter">
+  <h2>To My Bubu... </h2>
+  <p id="text"></p>
+</div>
+
+<audio id="bgmusic" loop>
+  <source src="AUDIO_LINK_HERE" type="audio/mpeg">
+</audio>
+
+<script>
+
+const message = 
+"Happy Valentine's Day BUBU 😤❤️\n\n" +
+"Yes you meri mombattiiiiii... The same boy who says 'haaa abh bura lag gaya phone kaato phone kaato' and then acts innocent.\n\n" +
+"And the same idiot who says 'chalo abh 100m sprint run maaro' like we are in Olympics every time we argue 😭🏃‍♂️\n\n" +
+"I don't know when you became my favorite person, my comfort place, my chaos partner and my peace at the same time.\n\n" +
+"You are my safe space, my stupid jokes partner, my late night calls, and my forever notification.\n\n" +
+"If loving you was a sport, I would win gold medal every single time.\n\n" +
+So Bubu… no matter how much we tease, fight, run 100m sprints, or cut the phone dramatically…\n\n" +
+"I choose you. Again. And again. And again.\n\n" +
+"Now come here before I say phone kaato again 😌❤️\n\n" +
+"Forever yours,\nYour chaotic girlfriend - Lil Pookie 💕, I LOVE YOU BITCH !! ";
+
+let i = 0;
+
+function typeWriter() {
+  if (i < message.length) {
+    document.getElementById("text").innerHTML += message.charAt(i);
+    i++;
+    setTimeout(typeWriter, 35);
+  }
+}
+
+function openLetter() {
+  document.getElementById("envelope").style.display = "none";
+  document.getElementById("letter").style.display = "block";
+  document.getElementById("bgmusic").play();
+  typeWriter();
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 10 + "px";
+  heart.innerHTML = "❤️";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}
+
+setInterval(createHeart, 300);
+
+</script>
+
+</body>
+</html>
